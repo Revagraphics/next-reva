@@ -228,12 +228,12 @@ export default function Feedback() {
                 {/* === GSAP Marquee Logos === */}
                 {/* === DUAL MARQUEE LOGOS === */}
                 <div className="mt-auto pt-6">
-                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">
+                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
                     Trusted By
                   </p>
 
                   {/* Left Moving Marquee */}
-                  <div className="overflow-hidden rounded-xl bg-gray-50 py-4 mb-6">
+                  <div className="overflow-hidden rounded-xl bg-gray-50 py-2 mb-6">
                     <div
                       ref={marqueeRefLeft}
                       className="flex items-center gap-8 w-max"
@@ -254,7 +254,7 @@ export default function Feedback() {
                   </div>
 
                   {/* Right Moving Marquee */}
-                  <div className="overflow-hidden rounded-xl bg-gray-50 py-4">
+                  <div className="overflow-hidden rounded-xl bg-gray-50 py-2">
                     <div
                       ref={marqueeRefRight}
                       className="flex items-center gap-8 w-max"
@@ -277,6 +277,7 @@ export default function Feedback() {
               </div>
             </div>
           </div>
+
           {/* ===== right SIDE - Equal Height ===== */}
           <div className="lg:col-span-3 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 shadow-sm border border-gray-100 flex flex-col">
             <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 mb-6 sm:mb-8">
@@ -403,7 +404,7 @@ export default function Feedback() {
                 type="submit"
                 disabled={loading}
                 aria-busy={loading}
-                className="mt-auto w-full bg-orange-500 hover:bg-orange-600 active:scale-[0.98] transition-all text-white font-semibold text-sm sm:text-base lg:text-lg py-3.5 sm:py-4 rounded-xl sm:rounded-2xl shadow-sm shadow-orange-200 disabled:opacity-70"
+                className="mt-auto w-full bg-orange-500 hover:bg-orange-600 active:scale-[0.98] transition-all text-white font-semibold text-sm sm:text-base lg:text-lg py-1 sm:py-4 rounded-xl sm:rounded-2xl shadow-sm shadow-orange-200 disabled:opacity-70"
               >
                 {loading ? "Sending..." : "Send your inquiry →"}
               </button>

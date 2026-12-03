@@ -4,6 +4,7 @@ import GridBg from "../components/GridBg";
 import {
   FaGraduationCap,
   FaHeartbeat,
+  FaSolarPanel,
   FaFlask,
   FaHandsHelping,
   FaIndustry,
@@ -30,54 +31,31 @@ import ShimmerText from "./ShimmerText";
 const sectors = [
   { id: 1, img: FaUtensils, category: "Restaurants", color: "#F97316" },
   { id: 2, img: FaGraduationCap, category: "Education", color: "#3B82F6" },
-  { id: 3, img: FaFlask, category: "Science", color: "#8B5CF6" },
-  { id: 4, img: FaHandsHelping, category: "NGOs", color: "#14B8A6" },
-  { id: 5, img: FaIndustry, category: "Chemicals", color: "#22C55E" },
-  { id: 6, img: FaSchool, category: "Schools", color: "#0EA5E9" },
-  { id: 7, img: FaCar, category: "Automobile", color: "#EF4444" },
-  { id: 8, img: FaTshirt, category: "Clothing", color: "#EC4899" },
-  { id: 9, img: FaLaptopCode, category: "Technology", color: "#06B6D4" },
-  { id: 10, img: FaPalette, category: "Textiles", color: "#A855F7" },
-  {
-    id: 11,
-    img: FaDraftingCompass,
-    category: "Architecture",
-    color: "#F59E0B",
-  },
+  { id: 3, img: FaHandsHelping, category: "NGOs", color: "#14B8A6" },
+  { id: 4, img: FaSchool, category: "Schools & Institutions", color: "#0EA5E9" },
+  { id: 5, img: FaCar, category: "Automobile", color: "#EF4444" },
+  { id: 6, img: FaTshirt, category: "Fashion & Apparel", color: "#EC4899" },
+  { id: 7, img: FaPalette, category: "Textiles", color: "#A855F7" },
+  { id: 8, img: FaDraftingCompass, category: "Architecture", color: "#F59E0B", },
+  { id: 9, img: FaSolarPanel, category: "Solar Power", color: "#F59E0B" },
+  // { id: 3, img: FaFlask, category: "Science", color: "#8B5CF6" },
+  // { id: 5, img: FaIndustry, category: "Chemicals", color: "#22C55E" },
+  // { id: 9, img: FaLaptopCode, category: "Technology", color: "#06B6D4" },
+  
 ];
 
 const logos = [
   { id: 1, img: FaHotel, category: "Hotels & Resorts", color: "#2563EB" },
   { id: 2, img: FaHeartbeat, category: "Healthcare", color: "#EF4444" },
   { id: 3, img: FaBuilding, category: "Real Estate", color: "#F59E0B" },
-  {
-    id: 4,
-    img: FaPlaceOfWorship,
-    category: "Religious & Cultural Organizations",
-    color: "#8B5CF6",
-  },
+  { id: 4, img: FaPlaceOfWorship, category: "Religious & Cultural Organizations", color: "#8B5CF6",},
   { id: 5, img: FaCouch, category: "Interior Design Firms", color: "#14B8A6" },
   { id: 6, img: FaCalendarAlt, category: "Event Management", color: "#10B981" },
-  {
-    id: 7,
-    img: FaChalkboardTeacher,
-    category: "Coaching Institutes",
-    color: "#3B82F6",
-  },
+  { id: 7, img: FaChalkboardTeacher, category: "Coaching Institutes", color: "#3B82F6", },
   { id: 8, img: FaIndustry, category: "Manufacturing", color: "#6B7280" },
   { id: 9, img: FaSpa, category: "Salon & Wellness", color: "#EC4899" },
-  {
-    id: 10,
-    img: FaGem,
-    category: "Jewellery & Luxury Brands",
-    color: "#FACC15",
-  },
-  {
-    id: 11,
-    img: FaTruck,
-    category: "Logistics & Transportation",
-    color: "#06B6D4",
-  },
+  {id: 10, img: FaGem, category: "Jewellery & Luxury Brands", color: "#FACC15", },
+  {id: 11, img: FaTruck, category: "Logistics & Transportation", color: "#06B6D4", },
 ];
 
 const AllSector = () => {

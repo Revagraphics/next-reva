@@ -5,15 +5,16 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
-import {
-  FaArrowRight,
-  FaChartLine,
-  FaCloud,
-  FaCode,
-  FaGlobe,
-  FaMobileAlt,
-  FaPalette,
-} from "react-icons/fa";
+import ShimmerText from "../components/ShimmerText";
+import { FaArrowRight} from "react-icons/fa";
+
+
+import brand from "../assets/brand/branding.svg";
+import design from "../assets/brand/designing.png";
+import development from "../assets/brand/development.webp";
+import digital from "../assets/brand/digital.png";
+import app from "../assets/brand/app.png";
+import cloud from "../assets/brand/cloud.png";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -26,7 +27,7 @@ const servicesData = [
     description:
       "Let's talk a story with different brand elements that unanimously define your brand personality. We craft iconic visual systems tailored for lasting recognition.",
     gradient: "from-pink-300 via-purple-300 to-cyan-300",
-    icon: FaPalette,
+    icon: brand,
     features: [
       "Logo & Visual Guidelines",
       "Stationery & Collateral Design",
@@ -42,7 +43,7 @@ const servicesData = [
     description:
       "Customized, SEO-friendly, and user-centric websites that reflect your brand perfectly. Engaging UI/UX designs focused on conversion and retention.",
     gradient: "from-cyan-300 via-blue-300 to-purple-300",
-    icon: FaGlobe,
+    icon: design,
     features: [
       "UI/UX Prototyping",
       "Responsive Web Design",
@@ -58,7 +59,7 @@ const servicesData = [
     description:
       "Robust, scalable, and high-performance web applications tailored to your business needs. Built with modern tech stacks for maximum speed and security.",
     gradient: "from-emerald-300 via-teal-300 to-cyan-300",
-    icon: FaCode,
+    icon: development,
     features: [
       "eCommerce Storefronts",
       "Custom Web Portals",
@@ -74,7 +75,7 @@ const servicesData = [
     description:
       "360-degree digital strategies to boost your brand presence and engagement. Drive qualified traffic and maximize sales performance.",
     gradient: "from-amber-300 via-orange-300 to-red-300",
-    icon: FaChartLine,
+    icon: digital,
     features: [
       "Search Engine Optimization",
       "Social Media Campaigns",
@@ -90,7 +91,7 @@ const servicesData = [
     description:
       "Powerful mobile and web applications designed for exceptional user experiences. Smooth performance across iOS, Android, and cross-platform web.",
     gradient: "from-rose-300 via-pink-300 to-violet-300",
-    icon: FaMobileAlt,
+    icon: app,
     features: [
       "iOS & Android Native Apps",
       "Cross-Platform Flutter/React",
@@ -106,7 +107,7 @@ const servicesData = [
     description:
       "Tailored cloud solutions and custom software to give your business a competitive edge. Streamline operations with dedicated software systems.",
     gradient: "from-sky-300 via-blue-300 to-indigo-300",
-    icon: FaCloud,
+    icon: cloud,
     features: [
       "Cloud Infrastructure",
       "Secure Web Hosting",
@@ -213,13 +214,10 @@ const ServicesShowcase = () => {
         className="services-showcase-pin relative mx-auto flex min-h-[620px] w-full max-w-7xl flex-col justify-between text-gray-800"
       >
         {/* Header */}
-        <header className="z-10 flex flex-col justify-between gap-5 border-b border-gray-100 bg-white py-6 sm:flex-row sm:items-center">
+        <header className="z-10 flex flex-col items-center justify-center gap-5 border-b border-gray-100 bg-white py-6 text-center sm:flex-row">
           <div>
-            {/* <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-pink-600">
-              What we do
-            </p> */}
             <h2 className="text-3xl font-bold text-zinc-900 lg:text-5xl">
-              See what we can do for you
+              See what we can <ShimmerText> do for you</ShimmerText>
             </h2>
             <p className="mt-2 text-[17px] leading-relaxed text-slate-600 sm:text-lg">
               Explore the expertise that turns your ideas into lasting results.
@@ -251,7 +249,7 @@ const ServicesShowcase = () => {
                       className={`${service.gradient} bg-linear-to-br relative flex h-full min-h-[390px] flex-col justify-between overflow-visible rounded-2xl p-6 pt-14 text-gray-950`}
                     >
                       {/* Floating Icon */}
-                      <div className="service-icon-wrapper absolute -top-10 left-1/2 flex h-20 w-20 -translate-x-1/2 items-center justify-center rounded-2xl border-2 border-white bg-white/95 text-3xl text-gray-800 shadow-lg ring-2 ring-black/10 backdrop-blur-md">
+                      <div className="service-icon-wrapper absolute -top-10 left-1/2 flex h-20 w-24 -translate-x-1/2 items-center justify-center rounded-2xl border-2 border-white bg-white/95 text-3xl text-gray-800 shadow-lg ring-2 ring-black/10 backdrop-blur-md">
                         <ServiceIcon
                           aria-hidden="true"
                           className="text-gray-800 transition-colors duration-300 group-hover:text-black"

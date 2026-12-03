@@ -14,9 +14,9 @@ import logo6 from "@/assets/customer-logo-6.png";
 import logo7 from "@/assets/customer-logo-7.png";
 import logo8 from "@/assets/FRENZY-01.png";
 import logo9 from "@/assets/customer-logo-10.png";
-import badge1 from "@/assets/badge-1.png";
-import badge2 from "@/assets/badge22.png";
-import badge3 from "@/assets/badge-3.png";
+import badge1 from "@/assets/brand/badge-2.svg";
+import badge2 from "@/assets/brand/badge-1.svg";
+import badge3 from "@/assets/brand/badge-3.svg";
 import ShimmerText from "@/components/ShimmerText";
 import RotatingText from "@/components/RotatingText";
 import GridBg from "@/components/GridBg";
@@ -79,7 +79,7 @@ function StatCard({
           </div>
         </div>
 
-        <div className="pt-4 flex-grow flex flex-col justify-center">
+        <div className="pt-4 grow flex flex-col justify-center">
           <p className="text-sm sm:text-base md:text-sm xl:text-base leading-relaxed text-slate-600">
             {desc}
           </p>

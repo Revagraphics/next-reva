@@ -8,5 +8,5 @@ export const metadata = createPageMetadata(
 );
 
 export default function HomePage() {
-  return <HomePageClient />;
+  return <div />;
 }

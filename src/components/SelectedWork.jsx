@@ -61,7 +61,7 @@ export default function SelectedWork({
         {/* Heading */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 sm:mb-14">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-gray-900 tracking-tight leading-tight">
-            Our <ShimmerText>{name}</ShimmerText> Prints
+            Our Printing <ShimmerText>{name}</ShimmerText> 
           </h2>
           <Link
             href={viewAllLink}

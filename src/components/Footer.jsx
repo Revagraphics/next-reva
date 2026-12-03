@@ -204,7 +204,7 @@ export default function Footer() {
                 ★ ★ ★ ★ ★
               </div>
               <p className="text-base text-zinc-300 max-w-sm">
-                Overall client rating is <b>4.9 out of 8,500</b> clients for
+                Overall client rating is <b>4.9 out of <br className="sm:hidden" /> 8,500</b> clients for
                 Reva Graphics.
               </p>
             </div>
@@ -265,7 +265,7 @@ export default function Footer() {
             </div>
 
             {/* Mobile badge carousel - CLICKABLE */}
-            <div className="block md:hidden w-screen relative -mx-[50vw] overflow-hidden">
+            <div className="block md:hidden w-screen relative mx-[-50vw] overflow-hidden">
               <div
                 ref={sliderRef}
                 className="flex gap-10 w-max items-center px-6"
