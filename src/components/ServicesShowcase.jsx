@@ -1,13 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import ShimmerText from "../components/ShimmerText";
-import { FaArrowRight} from "react-icons/fa";
-
+import { FaArrowRight } from "react-icons/fa";
 
 import brand from "../assets/brand/branding.svg";
 import design from "../assets/brand/designing.png";
@@ -249,10 +249,12 @@ const ServicesShowcase = () => {
                       className={`${service.gradient} bg-linear-to-br relative flex h-full min-h-[390px] flex-col justify-between overflow-visible rounded-2xl p-6 pt-14 text-gray-950`}
                     >
                       {/* Floating Icon */}
-                      <div className="service-icon-wrapper absolute -top-10 left-1/2 flex h-20 w-24 -translate-x-1/2 items-center justify-center rounded-2xl border-2 border-white bg-white/95 text-3xl text-gray-800 shadow-lg ring-2 ring-black/10 backdrop-blur-md">
-                        <ServiceIcon
+                      <div className="service-icon-wrapper group absolute -top-12 left-1/2 flex h-24 w-28 -translate-x-1/2 items-center justify-center rounded-2xl border-2 border-blue-500/80 bg-white text-3xl text-gray-800 shadow-[0_10px_25px_-5px_rgba(59,130,246,0.4)] ring-4 ring-blue-500/20 backdrop-blur-md transition-all duration-300 hover:scale-110 hover:border-blue-600 hover:shadow-[0_15px_30px_-5px_rgba(59,130,246,0.6)] hover:ring-blue-500/40">
+                        <Image
+                          src={service.icon}
+                          alt=""
                           aria-hidden="true"
-                          className="text-gray-800 transition-colors duration-300 group-hover:text-black"
+                          className="h-16 w-16 object-contain transition-transform duration-300 group-hover:scale-110"
                         />
                       </div>
 

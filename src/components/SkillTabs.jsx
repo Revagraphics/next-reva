@@ -92,10 +92,10 @@ export default function SkillsTabs() {
           {/* ---------------- HEADING ---------------- */}
 
           <div className="mb-14 text-center">
-            <p className="mx-auto mt-4 max-w-2xl text-sm text-gray-600 sm:text-base">
+            {/* <p className="mx-auto mt-4 max-w-2xl text-sm text-gray-600 sm:text-base">
               We leverage modern technologies to build scalable,
               high-performance digital experiences.
-            </p>
+            </p> */}
             <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl lg:text-5xl">
               <ShimmerText>Technologies</ShimmerText> We <span>Work With</span>
             </h2>
