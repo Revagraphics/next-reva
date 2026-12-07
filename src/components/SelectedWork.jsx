@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function SelectedWork({
   works = [],
+  onWorkClick,
   name = "Portfolio",
   viewAllLink = "/portfolio",
   viewAllText = "View All Projects",
@@ -81,9 +82,11 @@ export default function SelectedWork({
             className="flex gap-5 sm:gap-6 will-change-transform"
           >
             {loopedWorks.map((work, i) => (
-              <div
+              <button
+                type="button"
+                onClick={() => onWorkClick(work)}
                 key={`${work.id}-${i}`}
-                className="flex-shrink-0 w-[220px] sm:w-[280px] md:w-[320px] lg:w-[340px] group cursor-pointer"
+                className="flex-shrink-0 w-[220px] sm:w-[280px] md:w-[320px] lg:w-[340px] group cursor-pointer text-left"
               >
                 <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-md aspect-[4/4] bg-gray-200">
                   <Image
@@ -97,7 +100,7 @@ export default function SelectedWork({
                 <p className="mt-3 sm:mt-4 text-center text-base sm:text-lg lg:text-xl font-medium text-gray-800 group-hover:text-orange-500 transition-colors duration-300">
                   {work.title}
                 </p>
-              </div>
+              </button>
             ))}
           </div>
         </div>

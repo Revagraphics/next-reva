@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import SelectedWork from "@/components/SelectedWork";
 import SkillsTabs from "@/components/SkillTabs";
@@ -31,11 +34,41 @@ import brochure from "@/assets/brochure.jpg";
 import packaging from "@/assets/product-packaging.webp";
 
 const works = [
-  { id: 1, image: campaign, title: "Development" },
-  { id: 2, image: website, title: "Designing" },
-  { id: 3, image: branding, title: "Marketing" },
-  { id: 4, image: packaging, title: "Printing" },
-  { id: 5, image: packaging, title: "Packaging" },
+  {
+    id: 1,
+    image: campaign,
+    title: "Development",
+    year: "2025",
+    description: "End-to-end web and digital product development.",
+  },
+  {
+    id: 2,
+    image: website,
+    title: "Designing",
+    year: "2025",
+    description: "Modern UI/UX and responsive web design.",
+  },
+  {
+    id: 3,
+    image: branding,
+    title: "Marketing",
+    year: "2025",
+    description: "Brand identity and growth campaigns.",
+  },
+  {
+    id: 4,
+    image: brochure,
+    title: "Printing",
+    year: "2025",
+    description: "High-precision commercial and print production.",
+  },
+  {
+    id: 5,
+    image: packaging,
+    title: "Packaging",
+    year: "2025",
+    description: "Custom structural and retail packaging.",
+  },
 ];
 
 import {
@@ -90,6 +123,18 @@ function StatCard({
 }
 
 export default function Home() {
+  const [selectedWork, setSelectedWork] = useState(null);
+  const openModal = (work) => setSelectedWork(work);
+  const closeModal = () => setSelectedWork(null);
+
+  useEffect(() => {
+    const handleEsc = (e) => {
+      if (e.key === "Escape") setSelectedWork(null);
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, []);
+
   const logos = [
     { id: 1, logo: logo1 },
     { id: 2, logo: logo2 },
@@ -203,7 +248,10 @@ export default function Home() {
                         "24/7 client communication",
                       ],
                     ].map(([title, desc]) => (
-                      <div key={title} className="flex items-center  rounded-sm gap-3">
+                      <div
+                        key={title}
+                        className="flex items-center  rounded-sm gap-3"
+                      >
                         <div className="rounded-xl bg-cyan-500/10 p-3">
                           <FaRegCheckCircle className="text-xl text-cyan-400" />
                         </div>
@@ -279,15 +327,68 @@ export default function Home() {
 
       <SelectedWork
         works={works}
-        title="Selected"
-        highlight="Work"
-        subtitle=""
+        onWorkClick={openModal}
         viewAllLink="/portfolio"
         viewAllText="See our work"
         duration={25}
       />
+
       <StarRating />
       <Feedback />
+
+      {selectedWork && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xl"
+          onClick={closeModal}
+        >
+          <div
+            className="group bg-white rounded-3xl max-w-md w-full mx-auto overflow-hidden shadow-2xl border border-gray-100 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_80px_-15px_rgba(249,115,22,0.45)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Image header: covers the full box */}
+            <div className="relative h-64 overflow-hidden">
+              <Image
+                src={selectedWork.image}
+                alt={selectedWork.title}
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+              />
+
+              {/* soft gradient for depth */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+
+              {/* shine sweep on hover */}
+              <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-12" />
+            </div>
+
+            <div className="p-6 lg:p-8">
+              <div className="flex items-center gap-4 mb-5">
+                <div className="w-14 h-14 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center text-4xl shadow-inner transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110">
+                  🏆
+                </div>
+                <div>
+                  <h3 className="text-2xl lg:text-3xl font-bold text-gray-900 tracking-tight transition-colors duration-300 group-hover:text-orange-600">
+                    {selectedWork.title}
+                  </h3>
+                  {selectedWork.year && (
+                    <p className="text-orange-600 font-semibold text-lg mt-1">
+                      {selectedWork.year}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {selectedWork.description && (
+                <p className="text-gray-600 leading-relaxed text-[17px]">
+                  {selectedWork.description}
+                </p>
+              )}
+            </div>
+
+            {/* bottom accent bar grows on hover */}
+            <div className="h-1.5 bg-gradient-to-r from-orange-400 via-pink-500 to-violet-500 origin-left scale-x-50 group-hover:scale-x-100 transition-transform duration-700" />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
