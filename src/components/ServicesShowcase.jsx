@@ -9,12 +9,13 @@ import Link from "next/link";
 import ShimmerText from "../components/ShimmerText";
 import { FaArrowRight } from "react-icons/fa";
 
-import brand from "../assets/brand/branding.svg";
+import brand from "../assets/brand/branding.png";
 import design from "../assets/brand/designing.png";
-import development from "../assets/brand/development.webp";
+import development from "../assets/brand/development.png";
 import digital from "../assets/brand/digital.png";
 import app from "../assets/brand/app.png";
 import cloud from "../assets/brand/cloud.png";
+import DecorativeUnderline from "./DecorativeUnderline";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -219,9 +220,14 @@ const ServicesShowcase = () => {
             <h2 className="text-3xl font-bold text-zinc-900 lg:text-5xl">
               See what we can <ShimmerText> do for you</ShimmerText>
             </h2>
-            <p className="mt-2 text-[17px] leading-relaxed text-slate-600 sm:text-lg">
+            {/* <p className="mt-2 text-[17px] leading-relaxed text-slate-600 sm:text-lg">
               Explore the expertise that turns your ideas into lasting results.
-            </p>
+            </p> */}
+            <DecorativeUnderline
+              width="280px"
+              className="mx-auto mt-4"
+              centerColor="#3B82F6"
+            />
           </div>
         </header>
 
@@ -249,12 +255,12 @@ const ServicesShowcase = () => {
                       className={`${service.gradient} bg-linear-to-br relative flex h-full min-h-[390px] flex-col justify-between overflow-visible rounded-2xl p-6 pt-14 text-gray-950`}
                     >
                       {/* Floating Icon */}
-                      <div className="service-icon-wrapper group absolute -top-12 left-1/2 flex h-24 w-28 -translate-x-1/2 items-center justify-center rounded-2xl border-2 border-blue-500/80 bg-white text-3xl text-gray-800 shadow-[0_10px_25px_-5px_rgba(59,130,246,0.4)] ring-4 ring-blue-500/20 backdrop-blur-md transition-all duration-300 hover:scale-110 hover:border-blue-600 hover:shadow-[0_15px_30px_-5px_rgba(59,130,246,0.6)] hover:ring-blue-500/40">
+                      <div className="service-icon-wrapper group absolute -top-12 left-1/2 flex h-28 w-28 -translate-x-1/2 items-center justify-center rounded-2xl  text-gray-800 shadow-[0_12px_35px_-10px_rgba(59,130,246,0.25)] bg-white/30 backdrop-blur-[20px] ring-1 transition-all duration-300 hover:scale-110 ">
                         <Image
                           src={service.icon}
                           alt=""
                           aria-hidden="true"
-                          className="h-16 w-16 object-contain transition-transform duration-300 group-hover:scale-110"
+                          className="h-20 w-20 object-contain transition-transform duration-300 group-hover:scale-110"
                         />
                       </div>
 
@@ -275,13 +281,16 @@ const ServicesShowcase = () => {
 
                       {/* Read More Button */}
                       <div className="pt-2">
-                        <div className="w-full rounded-xl border border-black/20 bg-white/50 px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-gray-950 backdrop-blur-md transition-all duration-300 group-hover:bg-black group-hover:text-white">
+                        <button
+                          type="button"
+                          className="group w-full rounded-xl border border-black/70 bg-white/30 px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-slate-900 backdrop-blur-[20px] transition-all duration-300 hover:bg-white/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+                        >
                           <span>Read More</span>
                           <FaArrowRight
                             aria-hidden="true"
                             className="ml-2 inline transition-transform duration-300 group-hover:translate-x-1"
                           />
-                        </div>
+                        </button>
                       </div>
                     </div>
                   </Link>
