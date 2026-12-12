@@ -287,7 +287,7 @@ export default function Navbar() {
             Talk To Us
           </Link> */}
 
-          <MagneticBtn text="Contact Now" variant="sunset" href="/contact" />
+          <MagneticBtn text="Contact Now" variant="sunset" href="/contact" className="hidden lg:inline-block" />
 
           {/* HAMBURGER */}
           <button
@@ -399,13 +399,15 @@ export default function Navbar() {
             Contact
           </Link>
 
-          <Link
-            href="/contact"
-            onClick={closeMobile}
-            className="nav-animate-item mt-6 block w-full py-3 rounded-full bg-black text-white font-medium text-center"
-          >
-            Talk To Us
-          </Link>
+          <div className="lg:hidden mt-6 flex justify-center">
+            <MagneticBtn
+              text="Talk To Us"
+              variant="sunset"
+              href="/contact"
+              onClick={closeMobile}
+            />
+          </div>
+
         </div>
 
         <div className="border-t p-6 mt-auto">
