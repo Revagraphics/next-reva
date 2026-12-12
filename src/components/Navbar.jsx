@@ -8,7 +8,12 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Logo from "../assets/logo.png";
 import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
-import { FaFacebook, FaAngleDown, FaLinkedin, FaInstagram } from "react-icons/fa";
+import {
+  FaFacebook,
+  FaAngleDown,
+  FaLinkedin,
+  FaInstagram,
+} from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import MagneticBtn from "./MagneticBtn";
 
@@ -265,8 +270,6 @@ export default function Navbar() {
               );
             })}
 
-            {/* <MagneticButton text="Shop Now" variant="sunset" href="/shop" /> */}
-
             <Link
               href="/contact"
               className={`nav-animate-item px-3 py-2 font-bold transition-all duration-200 ${
@@ -278,16 +281,12 @@ export default function Navbar() {
               Contact
             </Link>
           </div>
-
-          {/* CTA DESKTOP */}
-          {/* <Link
+          <MagneticBtn
+            text="Contact Now"
+            variant="sunset"
             href="/contact"
-            className="talk nav-animate-item desktop hidden lg:block px-6 py-2 rounded-full border cursor-pointer font-semibold text-[#fff] bg-gradient-to-r from-[#FF9800] to-[#E91E63] hover:scale-105 transition"
-          >
-            Talk To Us
-          </Link> */}
-
-          <MagneticBtn text="Contact Now" variant="sunset" href="/contact" className="hidden lg:inline-block" />
+            className="navbar-desktop-cta hidden lg:inline-block"
+          />
 
           {/* HAMBURGER */}
           <button
@@ -407,7 +406,6 @@ export default function Navbar() {
               onClick={closeMobile}
             />
           </div>
-
         </div>
 
         <div className="border-t p-6 mt-auto">

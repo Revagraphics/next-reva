@@ -496,6 +496,16 @@ html.lenis {
 
 /* making things responsive... */
 
+.navbar-desktop-cta {
+  display: none !important;
+}
+
+@media (min-width: 1024px) {
+  .navbar-desktop-cta {
+    display: inline-block !important;
+  }
+}
+
 @media (max-width: 1024px) {
   .desktop {
     display: none !important;
