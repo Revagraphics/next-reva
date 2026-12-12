@@ -75,8 +75,8 @@ export default function ReviewCarousel() {
       <GridBg gridSize={80} lineColor="#F0EDE8" bgColor="#fff">
         <div className="max-w-5xl mx-auto py-12 md:py-20">
           <div className="text-center mb-8 md:mb-14">
-            <h2 className="text-3xl z-[60] sm:text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
-              What Our Prestigious <ShimmerText>Clients</ShimmerText> Say...
+            <h2 className="text-3xl z-60 sm:text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+            What Our Prestigious <ShimmerText>Clients</ShimmerText> Say...
             </h2>
             <DecorativeUnderline
               width="360px"
@@ -124,7 +124,7 @@ export default function ReviewCarousel() {
                     }}
                   >
                     {/* CARD */}
-                    <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-lg border border-zinc-100 h-full w-full flex flex-col justify-between hover:shadow-2xl transition">
+                    <div className="bg-white/10 backdrop-blur-[20px] rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-lg border border-zinc-100 h-full w-full flex flex-col justify-between hover:shadow-2xl transition">
                       <div>
                         <div className="text-4xl sm:text-5xl text-orange-200 mb-3">
                           “

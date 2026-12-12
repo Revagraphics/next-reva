@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import Image from 'next/image'
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Logo from "../assets/logo.png";
-import { FaAngleDown } from "react-icons/fa";
 import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
-import { FaFacebook, FaLinkedin, FaInstagram } from "react-icons/fa";
+import { FaFacebook, FaAngleDown, FaLinkedin, FaInstagram } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
+import MagneticBtn from "./MagneticBtn";
 
 /* ================= MENU CONFIG =================
    Hoisted out of the component so it isn't recreated on every render.
@@ -154,9 +154,7 @@ export default function Navbar() {
     });
 
     if (mobileOpen) {
-      const items = mobileMenuRef.current.querySelectorAll(
-        ".nav-animate-item",
-      );
+      const items = mobileMenuRef.current.querySelectorAll(".nav-animate-item");
       gsap.fromTo(
         items,
         { opacity: 0, x: 24 },
@@ -223,13 +221,11 @@ export default function Navbar() {
                   <Link
                     href={config.to}
                     onClick={() => setDesktopDropdown(null)}
-                    className={
-                      `nav-animate-item flex items-center gap-1 py-2 px-3 font-bold transition-all duration-200 ${
-                        pathname === config.to || isGroupActive
-                          ? "text-orange-500"
-                          : "text-[#08182b]"
-                      }`
-                    }
+                    className={`nav-animate-item flex items-center gap-1 py-2 px-3 font-bold transition-all duration-200 ${
+                      pathname === config.to || isGroupActive
+                        ? "text-orange-500"
+                        : "text-[#08182b]"
+                    }`}
                     aria-haspopup="true"
                     aria-expanded={desktopDropdown === key}
                   >
@@ -255,13 +251,11 @@ export default function Navbar() {
                         key={item.to}
                         href={item.to}
                         onClick={() => setDesktopDropdown(null)}
-                        className={
-                          `nav-animate-item block px-6 py-3 transition-colors ${
-                            pathname === item.to
-                              ? "text-orange-500"
-                              : "text-gray-700 hover:text-orange-500"
-                          }`
-                        }
+                        className={`nav-animate-item block px-6 py-3 transition-colors ${
+                          pathname === item.to
+                            ? "text-orange-500"
+                            : "text-gray-700 hover:text-orange-500"
+                        }`}
                       >
                         {item.label}
                       </Link>
@@ -271,27 +265,29 @@ export default function Navbar() {
               );
             })}
 
+            {/* <MagneticButton text="Shop Now" variant="sunset" href="/shop" /> */}
+
             <Link
               href="/contact"
-              className={
-                `nav-animate-item px-3 py-2 font-bold transition-all duration-200 ${
-                  pathname === "/contact"
-                    ? "text-orange-500 bg-white/60"
-                    : "text-[#08182b] "
-                }`
-              }
+              className={`nav-animate-item px-3 py-2 font-bold transition-all duration-200 ${
+                pathname === "/contact"
+                  ? "text-orange-500 bg-white/60"
+                  : "text-[#08182b] "
+              }`}
             >
               Contact
             </Link>
           </div>
 
           {/* CTA DESKTOP */}
-          <Link
+          {/* <Link
             href="/contact"
             className="talk nav-animate-item desktop hidden lg:block px-6 py-2 rounded-full border cursor-pointer font-semibold text-[#fff] bg-gradient-to-r from-[#FF9800] to-[#E91E63] hover:scale-105 transition"
           >
             Talk To Us
-          </Link>
+          </Link> */}
+
+          <MagneticBtn text="Contact Now" variant="sunset" href="/contact" />
 
           {/* HAMBURGER */}
           <button
@@ -337,11 +333,19 @@ export default function Navbar() {
         </div>
 
         <div className="flex-1 overflow-y-auto p-6 space-y-2">
-          <Link href="/" className="nav-animate-item block py-3 border-b" onClick={closeMobile}>
+          <Link
+            href="/"
+            className="nav-animate-item block py-3 border-b"
+            onClick={closeMobile}
+          >
             Home
           </Link>
 
-          <Link href="/about" className="nav-animate-item block py-3 border-b" onClick={closeMobile}>
+          <Link
+            href="/about"
+            className="nav-animate-item block py-3 border-b"
+            onClick={closeMobile}
+          >
             About
           </Link>
 
@@ -387,7 +391,11 @@ export default function Navbar() {
             </div>
           ))}
 
-          <Link href="/contact" className="nav-animate-item block py-3 border-b" onClick={closeMobile}>
+          <Link
+            href="/contact"
+            className="nav-animate-item block py-3 border-b"
+            onClick={closeMobile}
+          >
             Contact
           </Link>
 
@@ -409,7 +417,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               title="Twitter"
             >
-              <FaXTwitter  />
+              <FaXTwitter />
             </a>
             <a
               href="https://www.instagram.com/werevagraphics/"
